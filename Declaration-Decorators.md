@@ -1,7 +1,10 @@
 To improve translation and compatibility to different Lua interfaces, the TypscriptToLua transpiler supports several custom decorators that slightly change translation results. This page documents the different decorators supported.
 
 #### Table of Contents
-
+* [CompileMembersOnly](#compilemembersonly)
+* [PureAbstract](#pureabstract)
+* [Extension](#extension)
+* [Phantom](#phantom)
 
 ## CompileMembersOnly
 **Target elements:** `(declare) enum`
