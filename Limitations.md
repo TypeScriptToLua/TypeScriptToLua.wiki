@@ -10,7 +10,7 @@ Not all string functions are supported. The supported functions are:
 
 * indexOf
 * substring
-* replace <sup>[[1](#string.replace)]</sup>
+* replace <sup>[[1](#stringreplace)]</sup>
 
 #### string.replace
 
@@ -20,7 +20,7 @@ Regular expressions in calls to `string.replace` are not supported. You can use 
 
 Not all array functions are supported. The supported functions are:
 
-* push<sup>[[2](#array.push)]</sup>
+* push<sup>[[2](#arraypush)]</sup>
 * forEach
 * map
 * filter
