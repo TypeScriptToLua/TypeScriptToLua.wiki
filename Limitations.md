@@ -42,7 +42,7 @@ For `JIT`, `5.1` and `5.2` the LuaBitOp module (http://bitop.luajit.org) is requ
 
 ### Try/Catch & Throw
 
-Are not supported
+Are not supported.
 
 ### Iterating an array with `for ... in`
 
