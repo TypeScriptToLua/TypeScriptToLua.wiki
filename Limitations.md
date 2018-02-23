@@ -1,4 +1,4 @@
-There are certain features of Typescript, that are either not allowed or limited. The following is a list of limitations.
+There are certain features of Typescript, that are either not allowed or only partially supported. The following is a list of limitations.
 
 ### Default Exports/Imports
 
