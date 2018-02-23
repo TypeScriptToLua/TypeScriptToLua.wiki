@@ -10,15 +10,39 @@ Not all string functions are supported. The supported functions are:
 
 * indexOf
 * substring
-* replace
+* replace <sup>[[1](#string.replace)]</sup>
 
 #### string.replace
 
 Regular expressions in calls to `string.replace` are not supported. You can use Lua's Pattern strings (https://www.lua.org/pil/20.2.html) instead.
 
-### array.push
+### Array functions
+
+Not all array functions are supported. The supported functions are:
+
+* push<sup>[[2](#array.push)]</sup>
+* forEach
+* map
+* filter
+* some
+* every
+* slice
+* splice
+* join
+
+#### array.push
 
 Passing multiple values to `array.push` is not supported.
+
+### Bit Operations
+
+Bit operations require Lua `< 5.3`
+
+For `JIT`, `5.1` and `5.2` the LuaBitOp module (http://bitop.luajit.org) is required.
+
+### Try/Catch & Throw
+
+Are not supported
 
 ### Iterating an array with `for ... in`
 
