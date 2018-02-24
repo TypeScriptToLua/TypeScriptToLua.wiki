@@ -29,6 +29,7 @@ Not all array functions are supported. The supported functions are:
 * slice
 * splice
 * join
+* indexOf
 
 #### array.push
 
