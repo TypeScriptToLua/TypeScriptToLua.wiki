@@ -39,7 +39,7 @@ Passing multiple values to `array.push` is not supported.
 
 Bit operations require Lua `< 5.3`
 
-For `JIT`, `5.1` and `5.2` the LuaBitOp module (http://bitop.luajit.org) is required.
+For `JIT` the LuaBitOp module (http://bitop.luajit.org) is required.
 
 ### Try/Catch & Throw
 
