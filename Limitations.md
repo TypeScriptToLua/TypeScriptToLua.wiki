@@ -11,6 +11,10 @@ Not all string functions are supported. The supported functions are:
 * indexOf
 * substring
 * replace <sup>[[1](#stringreplace)]</sup>
+* charAt
+* split
+* toLowerCase
+* toUpperCase
 
 #### string.replace
 
