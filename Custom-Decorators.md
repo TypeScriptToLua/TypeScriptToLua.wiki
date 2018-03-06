@@ -5,6 +5,7 @@ To improve translation and compatibility to different Lua interfaces, the Typscr
 * [PureAbstract](#pureabstract)
 * [Extension](#extension)
 * [Phantom](#phantom)
+* [TupleReturn](#tuplereturn)
 
 ## CompileMembersOnly
 **Target elements:** `(declare) enum`
@@ -79,4 +80,25 @@ namespace myNameSpace {
 Translates to:
 ```lua
 function myFunction() end
+```
+
+## TupleReturn
+**Target elements:** `(declare) function`
+
+This decorator indicates a function returns a lua tuple instead of a table. It influences both destructing assignments of calls of that function, as well as changing the format of returns inside the function body.
+
+**Example**
+```typescript
+/** !TupleReturn */
+function myFunction(): [number, string] {
+    return [3, "4"];
+}
+let [a,b] = myFunction();
+```
+Translates to:
+```lua
+function myFunction()
+    return 3, "4"
+end
+local a, b = myFunction()
 ```
