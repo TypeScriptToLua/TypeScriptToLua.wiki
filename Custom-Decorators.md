@@ -14,18 +14,19 @@ This decorator removes an enumeration's name after compilation and only leaves i
 
 **Example**
 ```typescript
-/** !CompileMembersOnly */
-enum myEnum {
-    myEnum_memberA,
-    myEnum_memberB,
-    myEnum_memberC = "c"
+enum myEnum {                                                 myEnum = {}
+    myEnum_memberA,                 Translates to             myEnum.myEnum_memberA = 0
+    myEnum_memberB,                 ============>             myEnum.myEnum_memberB = 1
+    myEnum_memberC = "c"                                      myEnum.myEnum_memberC = "c" 
 }
 ```
-Translates to:
-```lua
-myEnum_memberA = 0
-myEnum_memberB = 1
-myEnum_memberC = "c"
+```typescript
+/** !CompileMembersOnly */
+enum myEnum {
+    myEnum_memberA,                 Translates to             myEnum_memberA = 0
+    myEnum_memberB,                 ============>             myEnum_memberB = 1
+    myEnum_memberC = "c"                                      myEnum_memberC = "c" 
+}
 ```
 
 ## PureAbstract
@@ -35,17 +36,17 @@ This decorator marks a class declaration as purely abstract. The result is that 
 
 **Example**
 ```typescript
-/** !PureAbstract */
-declare class myAbstractClass {
-}
-class myClass extends myAbstractClass {
-}
+declare class myAbstractClass {                                               myClass = myClass or myAbstractClass.new()
+}                                                  Translates to              myClass.__index = myClass
+class myClass extends myAbstractClass {            ============>              myClass.__base = myAbstractClass
+}                                                                             function myClass.new(...
 ```
-Translates to:
-```lua
-myClass = {}
-myClass.__index = myClass
-function myClass.new(...
+```typescript
+/** !PureAbstract */
+declare class myAbstractClass {                    Translates to              myClass = myClass or {}
+}                                                  ============>              myClass.__index = myClass
+class myClass extends myAbstractClass {                                       function myClass.new(...
+}
 ```
 
 ## Extension
@@ -55,14 +56,16 @@ The Extension decorator marks a class as an extension of an already existing cla
 
 **Example**
 ```typescript
-/** !Extension */
-class myBaseClass{
-    myFunction(): void {}
-}
+class myBaseClass{                                                    myBaseClass = myBaseClass or {}
+    myFunction(): void {}                 Translates to               myBaseClass.__index = myBaseClass
+}                                         ============>               ...
+                                                                      function myBaseClass.myFunction(self) end
 ```
-Translates to:
-```lua
-function myBaseClass.myFunction(self) end
+```typescript
+/** !Extension */
+class myBaseClass{                        Translates to
+    myFunction(): void {}                 ============>               function myBaseClass.myFunction(self) end
+}
 ```
 
 ## Phantom
@@ -72,14 +75,15 @@ This decorator marks a namespace as a phantom namespace. This means all members 
 
 **Example**
 ```typescript
-/** !Phantom */
-namespace myNameSpace {
-    function myFunction(): void {}
+namespace myNameSpace {                          Translates to               myNameSpace = {}
+    function myFunction(): void {}               ============>               function myNameSpace.myFunction() end
 }
 ```
-Translates to:
-```lua
-function myFunction() end
+```typescript
+/** !Phantom */
+namespace myNameSpace {                          Translates to
+    function myFunction(): void {}               ============>               function myFunction() end
+}
 ```
 
 ## TupleReturn
@@ -89,16 +93,15 @@ This decorator indicates a function returns a lua tuple instead of a table. It i
 
 **Example**
 ```typescript
-/** !TupleReturn */
-function myFunction(): [number, string] {
-    return [3, "4"];
-}
-let [a,b] = myFunction();
+function myFunction(): [number, string] {                                      function myFunction()
+    return [3, "4"];                                 Translates to                 return {3, "4"}
+}                                                    ============>             end
+let [a,b] = myFunction();                                                      local a, b = unpack(myFunction())
 ```
-Translates to:
-```lua
-function myFunction()
-    return 3, "4"
-end
-local a, b = myFunction()
+```typescript
+/** !TupleReturn */
+function myFunction(): [number, string] {                                      function myFunction()
+    return [3, "4"];                                 Translates to                 return 3, "4"
+}                                                    ============>             end
+let [a,b] = myFunction();                                                      local a, b = myFunction()
 ```
