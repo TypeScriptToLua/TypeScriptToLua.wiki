@@ -96,7 +96,7 @@ This decorator indicates a function returns a lua tuple instead of a table. It i
 function myFunction(): [number, string] {                function myFunction()
     return [3, "4"];                      Translates to      return {3, "4"}
 }                                         ============>  end
-let [a,b] = myFunction();                                local a, b = unpack(myFunction())
+let [a,b] = myFunction();                                local a,b = unpack(myFunction())
 ```
 ```typescript
 /** !TupleReturn */
