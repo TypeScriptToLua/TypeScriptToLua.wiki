@@ -24,7 +24,7 @@ Regular expressions in calls to `string.replace` are not supported. You can use 
 
 Not all array functions are supported. The supported functions are:
 
-* push<sup>[[2](#arraypush)]</sup>
+* push
 * forEach
 * map
 * filter
@@ -34,10 +34,6 @@ Not all array functions are supported. The supported functions are:
 * splice
 * join
 * indexOf
-
-#### array.push
-
-Passing multiple values to `array.push` is not supported.
 
 ### Bit Operations
 
