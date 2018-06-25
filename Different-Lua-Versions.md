@@ -14,3 +14,5 @@ Each subclass can overwrite/extend features of the previous version
            |-------|
           5.3    JIT
 ```
+
+This allows us to keep code duplication to a minimum.
