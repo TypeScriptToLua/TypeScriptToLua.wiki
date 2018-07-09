@@ -2,7 +2,7 @@ There are certain features of Typescript, that are either not allowed or only pa
 
 ## Config / CompilerOptions
 
-Supported options are:
+Important Supported options are:
 
 * rootDir
 * outDir
@@ -12,12 +12,6 @@ Supported options are:
 * strict
 * noImplicitAny
 * noImplicitThis
-* alwaysStrict
-* strictNullChecks
-* strictNullChecks
-* strictNullChecks
-* suppressExcessPropertyErrors
-* suppressImplicitAnyIndexErrors
 
 For options not listed here, as a rule of thumb: all options that configure type checking will work.
 
