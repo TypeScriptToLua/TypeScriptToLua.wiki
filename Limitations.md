@@ -19,7 +19,7 @@ All other options are most likely not supported and will have no effect.
 
 **baseUrl**
 
-Does only work if your base url points to a directory inside your rootDir. If you can avoid using baseUrl.
+Does only work if your base url points to a directory inside your rootDir. Avoid using baseUrl if possible.
 
 ## Default Exports/Imports
 
