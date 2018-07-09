@@ -13,7 +13,7 @@ Important Supported options are:
 * noImplicitAny
 * noImplicitThis
 
-For options not listed here, as a rule of thumb: all options that configure type checking will work.
+For options not listed here, as a rule of thumb: **all options that configure type checking will work.**
 
 All other options are most likely not supported and will have no effect.
 
