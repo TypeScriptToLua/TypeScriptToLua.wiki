@@ -58,7 +58,7 @@ Not all array functions are supported. The supported functions are:
 
 ## Bit Operations
 
-Bit operations require Lua `< 5.3`
+Bit operations require Lua version `> 5.1`
 
 For `JIT` the LuaBitOp module (http://bitop.luajit.org) is required.
 
