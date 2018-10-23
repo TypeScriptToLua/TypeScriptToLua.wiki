@@ -1,5 +1,5 @@
 This is a quick introduction into project setup and our CLI.
-For a TypeScript quick start please read: https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html.
+For a TypeScript quick start please read: https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html
 
 ## Installation
 
