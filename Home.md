@@ -37,7 +37,6 @@ In addition we add some Lua related options:
 **IMPORTANT** These options need to be set in the root object of your `tsconfig.json`, do not set them inside `compilerOptions` (see example above).
 
 
-
 ## Building your project
 
 Our command line interface is called `tstl` and it works almost exactly as TypeScript's `tsc`, you can pass `tsc` options to `tstl`.
@@ -47,3 +46,12 @@ Example:
 `tstl -p pathToYour/tsconfig.json --luaTarget JIT --strict false`
 
 This command will build your project, overriding some options set in `tsconfig.json` (first example).
+
+## Compiling files directly
+
+Example:
+
+`tstl --luaTarget 5.1 --strict true script.ts`
+
+`tstl --luaTarget 5.1 --strict true script1.ts someDir/script2.ts`
+
