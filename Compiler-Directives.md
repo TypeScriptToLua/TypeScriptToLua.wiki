@@ -1,13 +1,13 @@
-To improve translation and compatibility to different Lua interfaces, the TypscriptToLua transpiler supports several custom decorators that slightly change translation results. This page documents the different decorators supported.
+To improve translation and compatibility to different Lua interfaces, the TypscriptToLua transpiler supports several custom directives that slightly change translation results. This page documents the different decorators supported. The syntax of the compiler directives use the JSDoc syntax.
 
 #### Table of Contents
-* [CompileMembersOnly](#compilemembersonly)
-* [PureAbstract](#pureabstract)
-* [Extension](#extension)
-* [Phantom](#phantom)
-* [TupleReturn](#tuplereturn)
+* [compileMembersOnly](#compilemembersonly)
+* [pureAbstract](#pureabstract)
+* [extension](#extension)
+* [phantom](#phantom)
+* [tupleReturn](#tuplereturn)
 
-## CompileMembersOnly
+## compileMembersOnly
 **Target elements:** `(declare) enum`
 
 This decorator removes an enumeration's name after compilation and only leaves its members. Primarily used for APIs with implicit enumerations.
@@ -21,7 +21,7 @@ enum myEnum {                                 myEnum = {}
 }
 ```
 ```typescript
-/** !CompileMembersOnly */
+/** @compileMembersOnly */
 enum myEnum {
     myEnum_memberA,         Translates to     myEnum_memberA = 0
     myEnum_memberB,         ============>     myEnum_memberB = 1
@@ -29,7 +29,7 @@ enum myEnum {
 }
 ```
 
-## PureAbstract
+## pureAbstract
 **Target elements:** `declare class`
 
 This decorator marks a class declaration as purely abstract. The result is that any class extending the purely abstract class will not extend this class in the resulting Lua.
@@ -42,14 +42,14 @@ class myClass extends myAbstractClass { ============>   myClass.__base = myAbstr
 }                                                       function myClass.new(...
 ```
 ```typescript
-/** !PureAbstract */
+/** @pureAbstract */
 declare class myAbstractClass {         Translates to   myClass = myClass or {}
 }                                       ============>   myClass.__index = myClass
 class myClass extends myAbstractClass {                 function myClass.new(...
 }
 ```
 
-## Extension
+## extension
 **Target elements:** `class`
 
 The Extension decorator marks a class as an extension of an already existing class. This causes the class header to not be translated, preventing an override of the existing class.
@@ -62,13 +62,13 @@ class myBaseClass{                            myBaseClass = myBaseClass or {}
                                               function myBaseClass.myFunction(self) end
 ```
 ```typescript
-/** !Extension */
+/** @extension */
 class myBaseClass{            Translates to
     myFunction(): void {}     ============>   function myBaseClass.myFunction(self) end
 }
 ```
 
-## Phantom
+## phantom
 **Target elements:** `namespace`
 
 This decorator marks a namespace as a phantom namespace. This means all members of the namespace will be translated as if they were not in that namespace. Primarily used to prevent scoping issues.
@@ -80,13 +80,13 @@ namespace myNameSpace {             Translates to  myNameSpace = {}
 }
 ```
 ```typescript
-/** !Phantom */
+/** !phantom */
 namespace myNameSpace {             Translates to
     function myFunction(): void {}  ============>  function myFunction() end
 }
 ```
 
-## TupleReturn
+## tupleReturn
 **Target elements:** `(declare) function`
 
 This decorator indicates a function returns a lua tuple instead of a table. It influences both destructing assignments of calls of that function, as well as changing the format of returns inside the function body.
@@ -99,7 +99,7 @@ function myFunction(): [number, string] {                function myFunction()
 let [a,b] = myFunction();                                local a,b = unpack(myFunction())
 ```
 ```typescript
-/** !TupleReturn */
+/** @tupleReturn */
 function myFunction(): [number, string] {                function myFunction()
     return [3, "4"];                      Translates to      return 3, "4"
 }                                         ============>  end
