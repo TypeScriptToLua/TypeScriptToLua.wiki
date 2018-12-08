@@ -9,7 +9,7 @@ NPM users can run:
 
 ## Project Setup
 
-We use the same configuration file that the vanilla TypeScript compiler `tic` uses.
+We use the same configuration file that the vanilla TypeScript compiler `tsc` uses.
 This file is called `tsconfig.json` and should be located in your projects root.
 
 Example:
