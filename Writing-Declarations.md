@@ -55,7 +55,7 @@ const d = v3.dot(v2);
 
 You can use `declare namespace` to create definitions for Lua modules. This allows support for the "dot syntax".
 
-```
+```ts
 declare namespace table {
 
   function concat(list: (string | number)[], sep?: string, i?: number, j?: number): string;
