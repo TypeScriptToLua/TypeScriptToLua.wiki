@@ -1,13 +1,17 @@
 To improve translation and compatibility to different Lua interfaces, the TypscriptToLua transpiler supports several custom directives that slightly change translation results. This page documents the different decorators supported. The syntax of the compiler directives use the JSDoc syntax.
 
 #### Table of Contents
-* [compileMembersOnly](#compilemembersonly)
-* [pureAbstract](#pureabstract)
-* [extension](#extension)
-* [phantom](#phantom)
-* [tupleReturn](#tuplereturn)
+* [@compileMembersOnly](#compilemembersonly)
+* [@customConstructor](#customconstructor)
+* [@extension](#extension)
+* [@luaIterator](#luaIterator)
+* [@metaExtension](#metaextension)
+* [@noClassOr](#noclassor)
+* [@phantom](#phantom)
+* [@pureAbstract](#pureabstract)
+* [@tupleReturn](#tuplereturn)
 
-## compileMembersOnly
+## @compileMembersOnly
 **Target elements:** `(declare) enum`
 
 This decorator removes an enumeration's name after compilation and only leaves its members. Primarily used for APIs with implicit enumerations.
@@ -29,7 +33,83 @@ enum myEnum {
 }
 ```
 
-## pureAbstract
+## @customConstructor
+**Target elements:** `declare class`
+
+Changes the way new instances of this class are made. Takes exactly one argument that is the name of the alternative constructor function.
+
+**Example**
+```typescript
+declare class MyClass { constructor(x: number); }   Translates to
+const inst = new MyClass(3);                        ============>   local inst = MyClass.new(true, 3);
+```
+```typescript
+/** @customConstructor MyConstructor */
+declare class MyClass { constructor(x: number); }   Translates to
+const inst = new MyClass(3);                        ============>   local inst = MyConstructor(3);
+```
+
+## @extension
+**Target elements:** `class`
+
+The Extension decorator marks a class as an extension of an already existing class. This causes the class header to not be translated, preventing an override of the existing class.
+
+**Example**
+```typescript
+class myBaseClass{                            myBaseClass = myBaseClass or {}
+    myFunction(): void {}     Translates to   myBaseClass.__index = myBaseClass
+}                             ============>   ...
+                                              function myBaseClass.myFunction(self) end
+```
+```typescript
+/** @extension */
+class myBaseClass{            Translates to
+    myFunction(): void {}     ============>   function myBaseClass.myFunction(self) end
+}
+```
+
+## @luaIterator
+**Target elements:** `(declare) function`
+
+Denotes a function is a Lua iterator; This will prevent additional iterator logic being added.
+
+## @metaExtension
+
+## @noClassOr
+**Target elements:** `declare class`
+
+Removes default logic used to prevent re-declaring a class when executing a script multiple times.
+
+**Example**
+```typescript
+class MyClass {                Translates to   MyClass = MyClass or {}
+}                              ============>   ...
+```
+```typescript
+/** @noClassOr */
+class MyClass {                Translates to   MyClass = {}
+}                              ============>   ...
+```
+
+## @phantom
+**Target elements:** `namespace`
+
+This decorator marks a namespace as a phantom namespace. This means all members of the namespace will be translated as if they were not in that namespace. Primarily used to prevent scoping issues.
+
+**Example**
+```typescript
+namespace myNameSpace {             Translates to  myNameSpace = {}
+    function myFunction(): void {}  ============>  function myNameSpace.myFunction() end
+}
+```
+```typescript
+/** !phantom */
+namespace myNameSpace {             Translates to
+    function myFunction(): void {}  ============>  function myFunction() end
+}
+```
+
+## @pureAbstract
 **Target elements:** `declare class`
 
 This decorator marks a class declaration as purely abstract. The result is that any class extending the purely abstract class will not extend this class in the resulting Lua.
@@ -49,44 +129,7 @@ class myClass extends myAbstractClass {                 function myClass.new(...
 }
 ```
 
-## extension
-**Target elements:** `class`
-
-The Extension decorator marks a class as an extension of an already existing class. This causes the class header to not be translated, preventing an override of the existing class.
-
-**Example**
-```typescript
-class myBaseClass{                            myBaseClass = myBaseClass or {}
-    myFunction(): void {}     Translates to   myBaseClass.__index = myBaseClass
-}                             ============>   ...
-                                              function myBaseClass.myFunction(self) end
-```
-```typescript
-/** @extension */
-class myBaseClass{            Translates to
-    myFunction(): void {}     ============>   function myBaseClass.myFunction(self) end
-}
-```
-
-## phantom
-**Target elements:** `namespace`
-
-This decorator marks a namespace as a phantom namespace. This means all members of the namespace will be translated as if they were not in that namespace. Primarily used to prevent scoping issues.
-
-**Example**
-```typescript
-namespace myNameSpace {             Translates to  myNameSpace = {}
-    function myFunction(): void {}  ============>  function myNameSpace.myFunction() end
-}
-```
-```typescript
-/** !phantom */
-namespace myNameSpace {             Translates to
-    function myFunction(): void {}  ============>  function myFunction() end
-}
-```
-
-## tupleReturn
+## @tupleReturn
 **Target elements:** `(declare) function`
 
 This decorator indicates a function returns a lua tuple instead of a table. It influences both destructing assignments of calls of that function, as well as changing the format of returns inside the function body.
