@@ -71,7 +71,28 @@ class myBaseClass{            Translates to
 ## @luaIterator
 **Target elements:** `(declare) function`
 
-Denotes a function is a Lua iterator; This will prevent additional iterator logic being added.
+Denotes a function creates a Lua iterator. When a function with this directive is used in a for...of statement, it will transpile directly as a lua iterator in a for...in statement.
+
+**Example**
+```typescript
+/** @luaIterator */
+declare function myIterator(): Iterable<string>;    Translates to
+for (let s of myIterator()) {}                      ============>    for s in myIterator() do end
+```
+
+This can also be combined with [@tupleReturn](#tuplereturn), if the iterator returns multiple values.
+
+**Example**
+```typescript
+// Lua's built-in string.gmatch() iterator
+declare namespace string {
+    /** @luaIterator @tupleReturn */
+    export function gmatch(s: string, pattern: string): Iterable<string[]>;
+}
+
+                                                           Translates to
+for (const [a, b] of string.gmatch("foo", "(.)(.)")) {}    ============>    for a, b in string.gmatch("foo", "(.)(.)") do end
+```
 
 ## @metaExtension
 
