@@ -52,7 +52,7 @@ const inst = new MyClass(3);                        ============>   local inst =
 ## @extension
 **Target elements:** `class`
 
-The Extension decorator marks a class as an extension of an already existing class. This causes the class header to not be translated, preventing an override of the existing class.
+The Extension decorator marks a class as an extension of an already existing class. This causes the class header to not be translated, preventing instantiation and the override of the existing class.
 
 **Example**
 ```typescript
@@ -95,6 +95,30 @@ for (const [a, b] of string.gmatch("foo", "(.)(.)")) {}    ============>    for 
 ```
 
 ## @metaExtension
+**Target elements:** `class`
+
+The Extension decorator marks a class as an extension of an already existing meta class/table. This causes the class header to not be translated, preventing instantiation and the override of the existing class.
+
+**Example**
+```typescript
+class myBaseClass{                            myBaseClass = myBaseClass or {}
+    myFunction(): void {}     Translates to   myBaseClass.__index = myBaseClass
+}                             ============>   ...
+                                              function myBaseClass.myFunction(self) end
+```
+```typescript
+/** @metaExtension */
+class myMetaExtension extends myMetaClass {
+    myFunction(): void {}
+}
+
+Translates to
+============>
+
+local __meta__myMetaClass = debug.getregistry()["myMetaClass"]
+__meta__myMetaClass.myFunction(self)
+end;
+```
 
 ## @noClassOr
 **Target elements:** `declare class`
