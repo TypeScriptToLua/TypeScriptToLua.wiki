@@ -116,7 +116,7 @@ Translates to
 ============>
 
 local __meta__myMetaClass = debug.getregistry()["myMetaClass"]
-__meta__myMetaClass.myFunction(self)
+__meta__myMetaClass.myFunction = function(self)
 end;
 ```
 
