@@ -12,7 +12,7 @@ Code written in TypeScript can be transpiled into both JavaScript and Lua. It wo
 
 We aim to keep the functionality between transpiled JavaScript and Lua equivalent as much as possible. However, since JavaScript and Lua are fundamentally differences, equivalence of functionality can not be guaranteed. See [Differences between Lua and JavaScript](https://github.com/Perryvw/TypescriptToLua/wiki/Differences-between-Lua-and-Javascript) for more details.
 
-We will try to stay functionally equivalent as much as possible, but not at all costs. If the workaround needed to support equivalent JavaScript functionality is too complex or flawed, we may accept slightly different functionality in Lua compared to JavaScript. A list of such limitations can be found here: [Limitations](https://github.com/Perryvw/TypescriptToLua/wiki/Limitations)
+We will try to stay functionally equivalent as much as possible, but not at all costs. If the workaround needed to support equivalent JavaScript functionality is too complex or flawed, we may accept slightly different functionality in Lua compared to JavaScript. A list of such limitations can be found here: [Limitations](https://github.com/Perryvw/TypescriptToLua/wiki/Limitations).
 
 ## Optimization strategy
 Since this project aims to be usable in any Lua environment, it can not optimize in any direction. We also value readable (and understandable) Lua output. We obviously aim for the best performance, but balancing all of the previously mentioned concerns.
