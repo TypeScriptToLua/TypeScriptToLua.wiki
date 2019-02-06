@@ -1,3 +1,5 @@
+## TODO this is partially outdated
+
 We currently aim to support all 5.x versions of Lua, aswell as Lua JIT.
 
 The following inheritance tree is used to overwrite version specific features.
