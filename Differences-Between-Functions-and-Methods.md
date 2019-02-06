@@ -54,36 +54,6 @@ Declaring 'this' as 'void' informs TSTL that a method should not be transpiled w
 
 # Edge-cases
 
-## Arrow functions
-In some cases, wrapping a call in an arrow function will not resolve the unsupported conversion error. To address this, you must use a function expression with an explicit 'this' parameter.
-
-For example, functions declared in array and tuple literals are unable to detect the correct function context:
-```ts
-interface FooMethod {
-    (this: Foo, s: string): string;
-}
-function func(s: string) { ... }
-const a: FooMethod[] = [s => func(s)]; // Error: Cannot convert function to method
-```
-```ts
-const a: FooMethod[] = [function(this: Foo, s) { func(s); }]; // Works
-```
-
-Also, functions declared in object literals:
-```ts
-interface Foo {
-    bar(this: void, s: string);
-}
-const foo = {
-    bar: (s) => { ... } // Error: cannot convert method to function
-};
-```
-```ts
-const foo = {
-    bar(this: void, s) { ... } // Works
-}
-```
-
 ## Overloads
 If a function is overloaded and the signatures differ in context type, you can not assign them:
 ```ts
