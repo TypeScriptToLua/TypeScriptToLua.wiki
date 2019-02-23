@@ -6,23 +6,15 @@ Below are some of the cases where resulting Lua intentionally behaves different 
 # True/False values
 JavaScript and Lua differ in what they evaluate to true/false. TypeScriptToLua adheres to the Lua evaluations. Therefore there is also no difference between `==` and `===` when compiling to Lua, all comparisons are strict (`===`).
 
-### JavaScript:
-* `false` -> `false`
-* `undefined` -> `false`
-* `null` -> `false`
-* `NaN` -> `false`
-* `""` -> `false`
-* `0` -> `false`
-* Everything else -> `true`
-
-### TypeScriptToLua (Lua)
-* `false` -> `false`
-* `undefined` (translates to `nil`) -> `false`
-* `null` (translates to `nil`) -> `false`
-* `NaN` (translates to `nil`) -> `false`
-* `""` -> `true`
-* `0` -> `true`
-* Everything else -> `true`
+|TypeScript|_JavaScript behavior_|_Lua behavior_|
+|---|---|---|
+|`false`|`false`|`false`|
+|`undefined`|`false`|`nil`→ `false`|
+|`null`|`false`|`nil`→ `false`|
+|`NaN`|`false`|`nil`→ `false`|
+|`""`|⚠️`false`|⚠️`true`|
+|`0`|⚠️`false`|⚠️`true`|
+|(Everything else)|`false`|`false`|
 
 # List Length
 List length is translated to Lua's `#` operator. Due to the way lists are implemented in Lua there can be differences between Javascript's `list.length` and Lua's `#list`. The transpiler does not do anything to remedy these differences, so when working with lists, the transpiled Lua will use the standard Lua conventions. Generally speaking, the situation where these differences occur happen when adding/removing items to a list in a hacky way, or when setting list items to `undefined`/`null`. 
