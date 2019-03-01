@@ -41,3 +41,8 @@ const myList = [1, 2, 3];
 myList[4] = 5;
 // myList.length == 3 (5 in JavaScript)
 ```
+
+# Key Iteration Order
+Even though iterating over object keys with `for ... in` does not guarantee order in either JavaScript or Lua, in practice there is some convention on the iteration order in both languages. The iteration order in JavaScript is likely different from the order in Lua.
+
+**Note:** If a specific order is required, it is better to use ordered collections like lists instead. 
