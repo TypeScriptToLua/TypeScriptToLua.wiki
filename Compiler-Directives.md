@@ -69,14 +69,16 @@ class myBaseClass{            Translates to
 ```
 
 ## @luaIterator
-**Target elements:** `(declare) function`
+**Target elements:** `(declare) interface`
 
-Denotes a function creates a Lua iterator. When a function with this directive is used in a for...of statement, it will transpile directly as a lua iterator in a for...in statement.
+Denotes a type is a Lua iterator. When an object of a type with this directive is used in a for...of statement, it will transpile directly as a lua iterator in a for...in statement, instead of being treated as a Typescript iterable. Typically, this is used on an interface that extends `Iterable` or `Array` so that Typescript will allow it to be used in a for...of statement.
 
 **Example**
 ```typescript
 /** @luaIterator */
-declare function myIterator(): Iterable<string>;    Translates to
+interface MyIterable extends Iterable<string> {}
+declare function myIterator(): MyIterable;
+                                                    Translates to
 for (let s of myIterator()) {}                      ============>    for s in myIterator() do end
 ```
 
@@ -87,7 +89,9 @@ This can also be combined with [@tupleReturn](#tuplereturn), if the iterator ret
 // Lua's built-in string.gmatch() iterator
 declare namespace string {
     /** @luaIterator @tupleReturn */
-    export function gmatch(s: string, pattern: string): Iterable<string[]>;
+    export interface GmatchIterable<string[]> extends Array<string[]> {}
+
+    export function gmatch(s: string, pattern: string): GmatchIterable;
 }
 
                                                            Translates to
