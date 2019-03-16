@@ -7,6 +7,8 @@ To improve translation and compatibility to different Lua interfaces, the Typscr
 * [@luaIterator](#luaIterator)
 * [@metaExtension](#metaextension)
 * [@noClassOr](#noclassor)
+* [@noSelf](#noself)
+* [@noSelfInFile](#noselfinfile)
 * [@phantom](#phantom)
 * [@pureAbstract](#pureabstract)
 * [@tupleReturn](#tuplereturn)
@@ -139,6 +141,56 @@ class MyClass {                Translates to   MyClass = MyClass or {}
 class MyClass {                Translates to   MyClass = {}
 }                              ============>   ...
 ```
+
+## @noSelf
+**Target elements:** `declare class`, `(declare) interface` or `declare namespace`
+
+Indicates that functions inside a scope do not take in initial `self` argument when called, and thus will be called with a dot `.` instead of a colon `:`. It is the same as if each function was declared with an explicit `this: void` parameter. Functions that already have an explicit `this` parameter will not be affected.
+
+When applied to a class or interface, this only affects the type's declared methods (including static methods and fields with a function type). It will not affect other function declarations, such as nested functions inside a class' methods.
+
+**Example**
+```typescript
+declare interface NormalInterface {
+    normalMethod(s: string): void;
+}
+declare const x: NormalInterface;
+
+/** @noSelf **/
+declare interface NoSelfInterface {
+    noSelfMethod(s: string): void;
+}
+declare const y: NoSelfInterface;
+
+x.normalMethod("foo");               Translates to  x:normalMethod("foo")
+y.noSelfMethod("bar");               ============>  y.noSelfMethod("bar")
+```
+
+When applied to a namespace, all functions declared within the namespace will treated as if they do not have a `self` parameter. In this case, the effect is recursive, so functions in nested namespaces and types declared as parameters will also be affected.
+
+**Example**
+```typescript
+declare namespace NormalNS {
+    export function normalFunc(s: string): string;
+}
+
+/** @noSelf **/
+declare namespace NoSelfNS {
+    export function noSelfFunc(s: string): string;
+}
+
+NormalNS.normalFunc("foo");                         Translates to  NormalNS:normalFunc("foo")
+NoSelfNS.noSelfFunc("bar");                         ============>  NoSelfNS.noSelfFunc("bar")
+```
+
+## @noSelfInFile
+**Target elements:** `(declare) file`
+
+Indicates that functions in a file do not take in initial `self` argument when called.
+
+This is directive works the same as [@noSelf](#noself) being applied to a namespace, but affects the entire file.
+
+`@noSelfInFile` must be placed at the top of the file, before the first statement.
 
 ## @phantom
 **Target elements:** `namespace`
