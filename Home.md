@@ -24,15 +24,16 @@ Example:
 }
 ```
 
-Because we use the same configuration system `tsc` uses, you can use most of the [options](https://www.typescriptlang.org/docs/handbook/compiler-options.html) available for vanilla TS with some [limitations](https://github.com/Perryvw/TypescriptToLua/wiki/Limitations#config--compileroptions).
+Because we use the same configuration system `tsc` uses, you can use most of the [options](https://www.typescriptlang.org/docs/handbook/compiler-options.html) available for vanilla TS (including source maps!) with some [limitations](https://github.com/Perryvw/TypescriptToLua/wiki/Limitations#config--compileroptions).
 
 In addition we add some Lua related options:
 
 | Option | Values | Description
 | --- | --- | --- |
-| luaTarget | "JIT", "5.3", "5.2", "5.1" (default: "JIT") | Specifies the Lua version you wan to generate code for
-| noHeader | true, false (default: false) | Set this to true if you don't want to include our header in the output
+| luaTarget | "JIT", "5.3", "5.2", "5.1" (default: "JIT") | Specifies the Lua version you wan to generate code for.
+| noHeader | true, false (default: false) | Set this to true if you don't want to include our header in the output.
 | luaLibImport |"inline" lualib functions <br> "require" lualib functions, "none" don't import lualib features | We polypill certain javascript features with Lua functions, this option specifies how these functions are imported into the Lua output.
+| sourceMapTraceback | true, false (default: false) | Overrides Lua's `debug.traceback` to apply sourcemaps to Lua stacktraces. This will make error messages point to your original TypeScript code instead of the generated Lua.
 
 **IMPORTANT** These options need to be set in the root object of your `tsconfig.json`, do not set them inside `compilerOptions` (see example above).
 
