@@ -28,6 +28,8 @@ Because we use the same configuration system `tsc` uses, you can use most of the
 
 In addition we add some Lua related options:
 
+### TSTL specific options
+
 | Option | Values | Description
 | --- | --- | --- |
 | luaTarget | "JIT", "5.3", "5.2", "5.1" (default: "JIT") | Specifies the Lua version you wan to generate code for.
