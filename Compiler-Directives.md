@@ -251,3 +251,15 @@ function myFunction(): [number, string] {                function myFunction()
 }                                         ============>  end
 let [a,b] = myFunction();                                local a, b = myFunction()
 ```
+
+If you wish to use this directive on function with overloads, it must be applied to each signature that requires it.
+
+**Example**
+```typescript
+/** @tupleReturn */
+declare function myFunction(s: string): [string, string];
+/** @tupleReturn */
+declare function myFunction(n: number): [number, number];
+```
+
+Note that if any overloaded signature of a function implementation has the directive, all array/tuple return values will unpacked in the transpiled output.
