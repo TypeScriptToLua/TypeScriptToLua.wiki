@@ -56,7 +56,7 @@ class LuaTransformer {
     
     public transformClassDeclaration(declaration: ts.ClassLikeDeclaration, nameOverride?: tstl.Identifier): StatementVisitResult;
 
-	public transformGetAccessorDeclaration(declaration: ts.GetAccessorDeclaration, className: tstl.Identifier): StatementVisitResult;
+    public transformGetAccessorDeclaration(declaration: ts.GetAccessorDeclaration, className: tstl.Identifier): StatementVisitResult;
     
     public transformSetAccessorDeclaration(declaration: ts.GetAccessorDeclaration, className: tstl.Identifier): StatementVisitResult;
     
