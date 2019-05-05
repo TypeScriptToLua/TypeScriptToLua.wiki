@@ -1,5 +1,3 @@
-# TypeScriptToLua API
-
 TypeScriptToLua provides a high-level and a low-level API. The high-level API can be used to invoke basic transpiler operations. The low-level API can be used to extend and override default transpiler behavior, to customize it to your specific environment.
 
 ## High-level API
