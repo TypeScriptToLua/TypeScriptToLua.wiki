@@ -5,6 +5,7 @@ To improve translation and compatibility to different Lua interfaces, the Typscr
 * [@customConstructor](#customconstructor)
 * [@extension](#extension)
 * [@luaIterator](#luaIterator)
+* [@luaTable](#luaTable)
 * [@metaExtension](#metaextension)
 * [@noClassOr](#noclassor)
 * [@noSelf](#noself)
@@ -98,6 +99,29 @@ declare namespace string {
 
                                                            Translates to
 for (const [a, b] of string.gmatch("foo", "(.)(.)")) {}    ============>    for a, b in string.gmatch("foo", "(.)(.)") do end
+```
+
+## @luaTable
+**Target elements:** `type`
+
+This directive signals the transpiler to translate a class as a simple lua table for optimization purposes.
+
+```ts
+/** @LuaTable */
+declare class Table<K extends {} = {}, V = any> {
+    readonly length: number;
+    set(key: K, value: V): void;
+    get(key: K): V;
+}
+
+const tbl = new Table(); // local tbl = {}
+
+const foo = {};
+tbl.set(foo, "bar"); // tbl[foo] = "bar"
+print(tbl.get(foo)); // print(tbl[foo])
+
+tbl.set(1, "baz"); // tbl[1] = "baz"
+print(tbl.length); // print(#tbl)
 ```
 
 ## @metaExtension
