@@ -89,7 +89,7 @@ The low-level TypeScriptToLua API allows for extending or modifying of the defau
 
 ### Transpile
 
-The low-level API consists of only one function: `transpile`. It takes a TypeScript program, CompilerOptions, and a custom transformer and printer as arguments, allowing you to override their default behavior first.
+The low-level API consists of only one function: `transpile`. It takes a TypeScript program, optional source files, and optional custom transformer and printer arguments, allowing you to override their default behavior first.
 
 More information on extending the transformer and printer can be found here:
 
@@ -143,4 +143,6 @@ const result = tstl.transpile({
 });
 console.log(result.diagnostics);
 console.log(result.transpiledFiles);
+// Emit result
+console.log(tstl.emitTranspiledFiles(options, result5.transpiledFiles));
 ```
