@@ -19,8 +19,10 @@ Example:
         "strict": true,
         "target": es6,
     }
-    "luaTarget": "5.3",
-    "luaLibImport": "inline"
+    "tstl": {
+        "luaTarget": "5.3",
+        "luaLibImport": "inline",
+    }
 }
 ```
 
