@@ -7,7 +7,7 @@ To improve translation and compatibility to different Lua interfaces, the Typscr
 * [@luaIterator](#luaIterator)
 * [@luaTable](#luaTable)
 * [@metaExtension](#metaextension)
-* [@noClassOr](#noclassor)
+* [@noResolution](#noResolution)
 * [@noSelf](#noself)
 * [@noSelfInFile](#noselfinfile)
 * [@phantom](#phantom)
@@ -150,20 +150,22 @@ __meta__myMetaClass.myFunction = function(self)
 end;
 ```
 
-## @noClassOr
-**Target elements:** `declare class`
+## @noResolution
+**Target elements:** `module`
 
-Removes default logic used to prevent re-declaring a class when executing a script multiple times.
+Prevents tstl from trying to resolve the module path. When importing this module the path will be exactly the path in the import statement.
 
 **Example**
 ```typescript
-class MyClass {                Translates to   MyClass = MyClass or {}
+module MyModule {              Translates to   
 }                              ============>   ...
+import module from "mymodule";                 local module = require("src.mymodule");
 ```
 ```typescript
-/** @noClassOr */
-class MyClass {                Translates to   MyClass = {}
+/** @noResolution */
+module MyModule {              Translates to   
 }                              ============>   ...
+import module from "mymodule";                 local module = require("mymodule");
 ```
 
 ## @noSelf
