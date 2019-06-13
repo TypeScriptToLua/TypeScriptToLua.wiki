@@ -321,9 +321,9 @@ function varargWrapUnpack(...args: string[]) {       Translates to
 }                                                                     print(unpack(args))
 
 /** @vararg */
-interface VarArg<T> extends Array<T> {}
+interface Vararg<T> extends Array<T> {}
 
-function varargForward(...args: VarArg<string>) {    Translates to
+function varargForward(...args: Vararg<string>) {    Translates to
     console.log(...args);                            ============>    print(...)
 }
 ```
@@ -332,7 +332,7 @@ This can be used to access the file-scope varargs as well.
 
 **Example**
 ```typescript
-declare const arg: VarArg<string>;                Translates to
+declare const arg: Vararg<string>;                Translates to
 console.log(...arg);                              ============>    print(...)
 ```
 
@@ -341,9 +341,9 @@ To also support tuple-typed rest parameters, you can define the type like this:
 **Example**
 ```typescript
 /** @vararg */
-type VarArg<A extends unknown[]> = A & { __luaVararg? never };
+type Vararg<A extends unknown[]> = A & { __luaVararg? never };
 
-function varargForward(...args: VarArg<[string, number]>) {}
+function varargForward(...args: Vararg<[string, number]>) {}
 ```
 
 **_Warning_**
@@ -352,7 +352,7 @@ TypeScriptToLua does not check that the vararg expression is valid in the contex
 
 **Example**
 ```typescript
-function outerFunction(...args: VarArg<string>) {
+function outerFunction(...args: Vararg<string>) {
     function innerFunction() {
         console.log(...args); // cannot use '...' outside a vararg function
     }
