@@ -4,6 +4,7 @@ To improve translation and compatibility to different Lua interfaces, the Typscr
 * [@compileMembersOnly](#compilemembersonly)
 * [@customConstructor](#customconstructor)
 * [@extension](#extension)
+* [@forRange](#forRange)
 * [@luaIterator](#luaIterator)
 * [@luaTable](#luaTable)
 * [@metaExtension](#metaextension)
@@ -13,6 +14,7 @@ To improve translation and compatibility to different Lua interfaces, the Typscr
 * [@phantom](#phantom)
 * [@pureAbstract](#pureabstract)
 * [@tupleReturn](#tuplereturn)
+* [@vararg](#vararg)
 
 ## @compileMembersOnly
 **Target elements:** `(declare) enum`
@@ -69,6 +71,23 @@ class myBaseClass{                            myBaseClass = myBaseClass or {}
 class myBaseClass{            Translates to
     myFunction(): void {}     ============>   function myBaseClass.myFunction(self) end
 }
+```
+
+## @forRange
+**Target elements:** `declare function`
+
+Denotes a function declaration is a Lua numerical iterator. When used in a Typescript `for...of` loop, the resulting Lua will use a numerical for loop.
+
+The function should not be a real function and an error will be thrown if it is used in any other way.
+
+**Example**
+```typescript
+/** @forRange */
+declare function forRange(start: number, limit: number, step?: number): number[];
+
+                                                    Translates to
+for (const i of forRange(1, 10)) {}                 ============>    for i = 1, 10 do end
+for (const i of forRange(10, 1, -1)) {}                              for i = 10, 1, -1 do end
 ```
 
 ## @luaIterator
@@ -289,3 +308,54 @@ declare function myFunction(n: number): [number, number];
 ```
 
 Note that if any overloaded signature of a function implementation has the directive, all array/tuple return values will unpacked in the transpiled output.
+
+## @vararg
+**Target elements:** `(declare) interface or type`
+
+Indicates that an array-like type represents a Lua vararg expression (`...`) and should be transpiled to that when used in a spread expression. This is useful for forwarding varargs instead of wrapping them in a table and unpacking them.
+
+**Example**
+```typescript
+function varargWrapUnpack(...args: string[]) {       Translates to
+    console.log(...args);                            ============>    local args = ({...})
+}                                                                     print(unpack(args))
+
+/** @vararg */
+interface VarArg<T> extends Array<T> {}
+
+function varargForward(...args: VarArg<string>) {    Translates to
+    console.log(...args);                            ============>    print(...)
+}
+```
+
+This can be used to access the file-scope varargs as well.
+
+**Example**
+```typescript
+declare const arg: VarArg<string>;                Translates to
+console.log(...arg);                              ============>    print(...)
+```
+
+To also support tuple-typed rest parameters, you can define the type like this:
+
+**Example**
+```typescript
+/** @vararg */
+type VarArg<A extends unknown[]> = A & { __luaVararg? never };
+
+function varargForward(...args: VarArg<[string, number]>) {}
+```
+
+**_Warning_**
+
+TypeScriptToLua does not check that the vararg expression is valid in the context it is used. If the array is used in a spread operation in an invalid context (such as a nested function), a Lua compiler error will occur.
+
+**Example**
+```typescript
+function outerFunction(...args: VarArg<string>) {
+    function innerFunction() {
+        console.log(...args); // cannot use '...' outside a vararg function
+    }
+    innerFunction();
+}
+```
