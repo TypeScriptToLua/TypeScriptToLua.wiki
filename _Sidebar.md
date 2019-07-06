@@ -1,4 +1,5 @@
-TypescriptToLua Usage
+Usage
+* [Home](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/)
 * [Differences between Lua and JS](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Differences-between-Lua-and-Javascript)
 * [Writing Declarations](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Writing-Declarations)
 * [Compiler Directives](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Compiler-Directives)
@@ -6,7 +7,7 @@ TypescriptToLua Usage
 * [Supported Lua Versions](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Supported-Lua-Versions)
 * [Limitations](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Limitations)
 
-Building Tools for TypescriptToLua
+Building Tools for tstl
 
 * [API Overview](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/TypeScriptToLua-API) 
   * [LuaTransformer-API](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Custom-LuaTransformer-API)
