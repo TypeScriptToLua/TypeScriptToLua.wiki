@@ -3,6 +3,7 @@ TypescriptToLua Usage
 * [Writing Declarations](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Writing-Declarations)
 * [Compiler Directives](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Compiler-Directives)
 * [Functions and the self Parameter](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Functions-and-the-self-Parameter)
+* [Supported Lua Versions](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Supported-Lua-Versions)
 * [Limitations](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Limitations)
 
 Building Tools for TypescriptToLua
