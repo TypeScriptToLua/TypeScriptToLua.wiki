@@ -10,8 +10,8 @@ Usage
 Building Tools for tstl
 
 * [API Overview](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/TypeScriptToLua-API) 
-  * [LuaTransformer-API](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Custom-LuaTransformer-API)
-  * [LuaPrinter-API](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Custom-LuaPrinter-API)
+  * [LuaTransformer API](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Custom-LuaTransformer-API)
+  * [LuaPrinter API](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Custom-LuaPrinter-API)
 
 Contributors
 
