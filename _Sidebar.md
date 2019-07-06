@@ -1,13 +1,15 @@
-TypescriptToLua Basics
-* [Supported Lua Versions](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Supported-Lua-Versions)
-* [Supported Lua Versions](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Different-Lua-Versions)
+TypescriptToLua Usage
+* [Differences between Lua and JS](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Differences-between-Lua-and-Javascript)
+* [Writing Declarations](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Writing-Declarations)
+* [Compiler Directives](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Compiler-Directives)
+* [Functions and the self Parameter](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Functions-and-the-self-Parameter)
+* [Limitations](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Limitations)
 
 Building Tools for TypescriptToLua
 
 * [API Overview](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/TypeScriptToLua-API) 
   * [LuaTransformer-API](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Custom-LuaTransformer-API)
-* [Supported Lua Versions](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Supported-Lua-Versions)
-* [Supported Lua Versions](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Supported-Lua-Versions)
+  * [LuaPrinter-API](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Custom-LuaPrinter-API)
 
 Contributors
 
