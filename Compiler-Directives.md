@@ -342,7 +342,7 @@ To also support tuple-typed rest parameters, you can define the type like this:
 **Example**
 ```typescript
 /** @vararg */
-type Vararg<A extends unknown[]> = A & { __luaVararg? never };
+type Vararg<A extends unknown[]> = A & { __luaVararg?: never };
 
 function varargForward(...args: Vararg<[string, number]>) {}
 ```
