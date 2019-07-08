@@ -334,6 +334,7 @@ This can be used to access the file-scope varargs as well.
 ```typescript
 declare const arg: Vararg<string>;                Translates to
 console.log(...arg);                              ============>    print(...)
+const [x, y] = [...arg];                                           local x, y = ...
 ```
 
 To also support tuple-typed rest parameters, you can define the type like this:
