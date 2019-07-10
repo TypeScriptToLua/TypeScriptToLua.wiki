@@ -103,7 +103,7 @@ More information on extending the transformer and printer can be found here:
 - _[Optional]_ customTransformers: ts.CustomTransformers - Custom TypeScript transformers to apply before transpiling.
 - _[Optional]_ transformer: tstl.LuaTransformer - If provided, this transformer is used instead of the default tstl transformer.
 - _[Optional]_ printer: tstl.LuaPrinter - If provided, this printer is used instead of the default tstl printer.
-
+- _[Optional]_ emitHost: tstl.EmitHost - Provides the methods for reading/writing files, useful in cases where you need something other than regular reading from disk. Defaults to `ts.sys`.
 
 
 **Example:**
