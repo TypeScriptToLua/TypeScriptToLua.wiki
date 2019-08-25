@@ -3,7 +3,7 @@ Usage
 * [Differences between Lua and JS](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Differences-between-Lua-and-Javascript)
 * [Writing Declarations](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Writing-Declarations)
 * [Compiler Directives](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Compiler-Directives)
-* [Functions and the self Parameter](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Functions-and-the-self-Parameter)
+* [Functions and the `self` Parameter](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Functions-and-the-%60self%60-Parameter)
 * [Supported Lua Versions](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Supported-Lua-Versions)
 * [Limitations](https://github.com/TypeScriptToLua/TypeScriptToLua/wiki/Limitations)
 
