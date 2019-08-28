@@ -23,11 +23,29 @@ This decorator removes an enumeration's name after compilation and only leaves i
 
 **Example**
 ```typescript
+declare enum myEnum {                         
+    myEnum_memberA,         Translates to
+    myEnum_memberB,         ============> 
+}
+const myvar = myEnum.myEnum_memberA;          local myvar = myEnum.myEnum_memberA
+```
+```typescript
+/** @compileMembersOnly */
+declare enum myEnum {                         
+    myEnum_memberA,         Translates to
+    myEnum_memberB,         ============> 
+}
+const myvar = myEnum.myEnum_memberA;          local myvar = myEnum_memberA
+```
+
+**Example 2**
+```typescript
 enum myEnum {                                 myEnum = {}
     myEnum_memberA,         Translates to     myEnum.myEnum_memberA = 0
     myEnum_memberB,         ============>     myEnum.myEnum_memberB = 1
     myEnum_memberC = "c"                      myEnum.myEnum_memberC = "c" 
 }
+const myvar = myEnum.myEnum_memberA;          local myvar = myEnum.myEnum_memberA
 ```
 ```typescript
 /** @compileMembersOnly */
@@ -36,6 +54,7 @@ enum myEnum {
     myEnum_memberB,         ============>     myEnum_memberB = 1
     myEnum_memberC = "c"                      myEnum_memberC = "c" 
 }
+const myvar = myEnum.myEnum_memberA;          local myvar = myEnum_memberA
 ```
 
 ## @customConstructor
