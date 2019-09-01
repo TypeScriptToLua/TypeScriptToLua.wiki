@@ -145,11 +145,11 @@ for (const [a, b] of string.gmatch("foo", "(.)(.)")) {}    ============>    for 
 This directive signals the transpiler to translate a class as a simple lua table for optimization purposes.
 
 ```ts
-/** @LuaTable */
+/** @luaTable */
 declare class Table<K extends {} = {}, V = any> {
     readonly length: number;
-    set(key: K, value: V): void;
-    get(key: K): V;
+    set(key: K, value: V | undefined): void;
+    get(key: K): V | undefined;
 }
 
 const tbl = new Table(); // local tbl = {}
