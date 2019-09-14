@@ -21,10 +21,6 @@ All other options are most likely not supported and will have no effect.
 
 Does only work if your base url points to a directory inside your rootDir. Avoid using baseUrl if possible.
 
-## Default Exports/Imports
-
-Default exports are not allowed, this keeps the module translation simple and promotes clarity (https://palantir.github.io/tslint/rules/no-default-export/)
-
 ## String functions
 
 Not all string functions are supported. The supported functions are:
