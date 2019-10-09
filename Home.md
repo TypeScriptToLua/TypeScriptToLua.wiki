@@ -35,6 +35,7 @@ In addition we add some Lua related options:
 | Option | Values | Description
 | --- | --- | --- |
 | luaTarget | "JIT", "5.3", "5.2", "5.1" (default: "JIT") | Specifies the Lua version you wan to generate code for.
+| noImplicitSelf | true, false (default: false) | If true, treats all project files as if they were prefixed with `/** @noSelfInFile **/`.
 | noHeader | true, false (default: false) | Set this to true if you don't want to include our header in the output.
 | luaLibImport |"inline" lualib functions <br> "require" lualib functions, "none" don't import lualib features | We polypill certain javascript features with Lua functions, this option specifies how these functions are imported into the Lua output.
 | sourceMapTraceback | true, false (default: false) | Overrides Lua's `debug.traceback` to apply sourcemaps to Lua stacktraces. This will make error messages point to your original TypeScript code instead of the generated Lua.
