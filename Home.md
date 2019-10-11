@@ -40,7 +40,7 @@ In addition we add some Lua related options:
 | luaLibImport |"inline" lualib functions <br> "require" lualib functions, "none" don't import lualib features | We polypill certain javascript features with Lua functions, this option specifies how these functions are imported into the Lua output.
 | sourceMapTraceback | true, false (default: false) | Overrides Lua's `debug.traceback` to apply sourcemaps to Lua stacktraces. This will make error messages point to your original TypeScript code instead of the generated Lua.
 
-**IMPORTANT** These options need to be set in the tstl object of your `tsconfig.json`, do not set them inside `compilerOptions` (see example above).
+**IMPORTANT** These options need to be set in the `tstl` object of your `tsconfig.json`, do not set them inside `compilerOptions` (see example above).
 
 
 ## Building your project
