@@ -1,4 +1,4 @@
-To improve translation and compatibility to different Lua interfaces, the TypscriptToLua transpiler supports several custom directives that slightly change translation results. This page documents the different decorators supported. The syntax of the compiler directives use the JSDoc syntax.
+To improve translation and compatibility to different Lua interfaces, the TypscriptToLua transpiler supports several custom directives that slightly change translation results. This page documents the supported directives. The syntax of the compiler directives use the JSDoc syntax.
 
 #### Table of Contents
 * [@compileMembersOnly](#compilemembersonly)
