@@ -22,16 +22,16 @@ class MyClass {
         console.log("myMethod", arg);
     }
 }
-function myFunction(arg: unknown) {
+var myFunction = function(arg: unknown) {
     console.log("myFunction", arg);
 }
-const c = new myClass();
+const c = new MyClass();
 
 c.myMethod = myFunction;
 c.myMethod("foo"); // should output: myFunction foo
 // or
-myFunction = c.method();
-myFunction("foo"); // should output: myMethod foo
+myFunction = c.myMethod;
+myFunction("foo"); // should output: myMethod foo;
 ```
 
 If `myFunction` did not have the initial parameter, calling either after being re-assigned would cause potential runtime errors, since `myMethod` would expect an initial parameter and `myFunction` would not.
