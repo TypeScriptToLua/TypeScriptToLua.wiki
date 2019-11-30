@@ -39,6 +39,8 @@ In addition we add some Lua related options:
 | noHeader | true, false (default: false) | Set this to true if you don't want to include our header in the output.
 | luaLibImport |"inline" lualib functions <br> "require" lualib functions, "none" don't import lualib features | We polypill certain javascript features with Lua functions, this option specifies how these functions are imported into the Lua output.
 | sourceMapTraceback | true, false (default: false) | Overrides Lua's `debug.traceback` to apply sourcemaps to Lua stacktraces. This will make error messages point to your original TypeScript code instead of the generated Lua.
+| luaBundle | Name/path of the output lua bundle file | Will bundle all output lua files into a single bundle file. Requires **luaBundleEntry** to be set!
+| luaBundleEntry | Name/path of the entry module (*.ts) of your program | This should be the name/path of the TS file in your project that will serve as entry point to the bundled code.
 
 **IMPORTANT** These options need to be set in the `tstl` object of your `tsconfig.json`, do not set them inside `compilerOptions` (see example above).
 
