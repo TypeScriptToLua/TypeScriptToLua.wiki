@@ -16,12 +16,12 @@ Example:
 ```
 {
     "compilerOptions": {
-        "strict": true,
-        "target": es6,
-    }
+        "target": "esnext",
+        "lib": ["esnext"],
+        "strict": true
+    },
     "tstl": {
-        "luaTarget": "5.3",
-        "luaLibImport": "inline",
+        "luaTarget": "JIT"
     }
 }
 ```
