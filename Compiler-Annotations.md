@@ -1,4 +1,4 @@
-To improve translation and compatibility to different Lua interfaces, the TypscriptToLua transpiler supports several custom directives that slightly change translation results. This page documents the supported directives. The syntax of the compiler directives use the JSDoc syntax.
+To improve translation and compatibility to different Lua interfaces, the TypscriptToLua transpiler supports several custom annotations that slightly change translation results. This page documents the supported annotations. The syntax of the compiler annotations use the JSDoc syntax.
 
 #### Table of Contents
 * [@compileMembersOnly](#compilemembersonly)
@@ -112,7 +112,7 @@ for (const i of forRange(10, 1, -1)) {}                              for i = 10,
 ## @luaIterator
 **Target elements:** `(declare) interface`
 
-Denotes a type is a Lua iterator. When an object of a type with this directive is used in a for...of statement, it will transpile directly as a lua iterator in a for...in statement, instead of being treated as a Typescript iterable. Typically, this is used on an interface that extends `Iterable` or `Array` so that Typescript will allow it to be used in a for...of statement.
+Denotes a type is a Lua iterator. When an object of a type with this annotation is used in a for...of statement, it will transpile directly as a lua iterator in a for...in statement, instead of being treated as a Typescript iterable. Typically, this is used on an interface that extends `Iterable` or `Array` so that Typescript will allow it to be used in a for...of statement.
 
 **Example**
 ```typescript
@@ -142,7 +142,7 @@ for (const [a, b] of string.gmatch("foo", "(.)(.)")) {}    ============>    for 
 ## @luaTable
 **Target elements:** `type`
 
-This directive signals the transpiler to translate a class as a simple lua table for optimization purposes.
+This annotation signals the transpiler to translate a class as a simple lua table for optimization purposes.
 
 ```ts
 /** @luaTable */
@@ -254,7 +254,7 @@ For more information about how the `self` parameter is handled, see [Functions a
 
 Indicates that functions in a file do not take in initial `self` argument when called.
 
-This is directive works the same as [@noSelf](#noself) being applied to a namespace, but affects the entire file.
+This is annotation works the same as [@noSelf](#noself) being applied to a namespace, but affects the entire file.
 
 `@noSelfInFile` must be placed at the top of the file, before the first statement.
 
@@ -316,7 +316,7 @@ function myFunction(): [number, string] {                function myFunction()
 let [a,b] = myFunction();                                local a, b = myFunction()
 ```
 
-If you wish to use this directive on function with overloads, it must be applied to each signature that requires it.
+If you wish to use this annotation on function with overloads, it must be applied to each signature that requires it.
 
 **Example**
 ```typescript
@@ -326,7 +326,7 @@ declare function myFunction(s: string): [string, string];
 declare function myFunction(n: number): [number, number];
 ```
 
-Note that if any overloaded signature of a function implementation has the directive, all array/tuple return values will unpacked in the transpiled output.
+Note that if any overloaded signature of a function implementation has the annotation, all array/tuple return values will unpacked in the transpiled output.
 
 ## @vararg
 **Target elements:** `(declare) interface or type`
