@@ -1,1 +1,1 @@
-We currently aim to support all 5.x versions of Lua, aswell as Lua JIT.
+Documentation have been moved to https://typescripttolua.github.io/.
